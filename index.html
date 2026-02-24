@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World of Fragrances</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #8a6f2e;
+    --dark: #0f0d0a;
+    --dark-card: #1a1610;
+    --dark-card2: #231e16;
+    --cream: #f5ead8;
+    --cream-dim: #c8b89a;
+    --amber: #b5611a;
+    --rose-dark: #8b3a52;
+    --teal: #2a7a7c;
+    --charcoal: #2c2620;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #2a1e0a 0%, #0f0d0a 70%);
+  }
+
+  .hero-rings {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .hero-rings span {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    animation: pulse-ring 6s ease-in-out infinite;
+  }
+  .hero-rings span:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
+  .hero-rings span:nth-child(2) { width: 500px; height: 500px; animation-delay: 1s; }
+  .hero-rings span:nth-child(3) { width: 700px; height: 700px; animation-delay: 2s; }
+  .hero-rings span:nth-child(4) { width: 900px; height: 900px; animation-delay: 3s; }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.02); }
+  }
+
+  .hero-ornament {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-ornament::before, .hero-ornament::after {
+    content: '——';
+    margin: 0 1rem;
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--cream);
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-dim);
+    max-width: 600px;
+    margin: 1.5rem auto 3rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1.2s 0.3s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1.2s 0.6s ease both;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .hero-stat span {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    opacity: 0.7;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.5;
+    animation: bounce 2s ease infinite;
+  }
+
+  .scroll-hint span {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,13,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-desc {
+    margin-top: 1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-dim);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+  }
+
+  /* ── FRAGRANCE CARDS GRID ── */
+  #fragrances {
+    background: linear-gradient(180deg, #0f0d0a 0%, #130f09 50%, #0f0d0a 100%);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--dark-card);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 2px;
+    padding: 2rem;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(201,168,76,0.35);
+    background: var(--dark-card2);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.06);
+  }
+
+  .card:hover::before { height: 100%; }
+
+  .card-flag {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .card-country {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  .card-unique {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--gold-dim);
+    margin-bottom: 1rem;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--cream-dim);
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+  }
+
+  .card-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--cream-dim);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .card.expanded .card-desc {
+    opacity: 1;
+    max-height: 200px;
+  }
+
+  .card-profile {
+    margin-top: 1rem;
+    display: none;
+  }
+
+  .card.expanded .card-profile { display: block; }
+
+  .profile-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .profile-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+  }
+
+  .profile-label {
+    width: 70px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  .profile-bar-bg {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .profile-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--gold-dim), var(--gold-light));
+    transition: width 0.6s 0.2s ease;
+    width: 0;
+  }
+
+  .card.expanded .profile-bar-fill {
+    /* width set via inline style */
+  }
+
+  .card-toggle {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 24px;
+    height: 24px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--gold);
+    transition: all 0.3s;
+  }
+
+  .card:hover .card-toggle {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .card.expanded .card-toggle {
+    transform: rotate(45deg);
+    background: rgba(201,168,76,0.15);
+  }
+
+  /* ── WORLD MAP ── */
+  #map {
+    background: #0a0906;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    padding: 6rem 0;
+  }
+
+  #map .section {
+    max-width: 1200px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .map-container {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .world-map-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .map-pin {
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .map-pin:hover .pin-circle { r: 8; }
+  .map-pin:hover .pin-ring { opacity: 1; }
+
+  .pin-circle {
+    fill: var(--gold);
+    transition: r 0.2s;
+  }
+
+  .pin-ring {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.5;
+    opacity: 0;
+    animation: ping 2s ease infinite;
+  }
+
+  @keyframes ping {
+    0% { r: 6; opacity: 0.8; }
+    100% { r: 18; opacity: 0; }
+  }
+
+  .map-tooltip {
+    position: absolute;
+    background: rgba(26,22,16,0.97);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 1rem 1.25rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 10;
+    min-width: 200px;
+    max-width: 260px;
+  }
+
+  .map-tooltip.visible { opacity: 1; }
+
+  .tooltip-country {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .tooltip-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+
+  .tooltip-unique {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--cream-dim);
+  }
+
+  /* ── SCENT FAMILIES ── */
+  #families {
+    background: linear-gradient(180deg, #0f0d0a, #0c0a07, #0f0d0a);
+  }
+
+  .families-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .family-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .family-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .family-woody::after { background: radial-gradient(ellipse at top left, rgba(100,60,20,0.15), transparent 70%); }
+  .family-floral::after { background: radial-gradient(ellipse at top left, rgba(139,58,82,0.15), transparent 70%); }
+  .family-fresh::after { background: radial-gradient(ellipse at top left, rgba(42,122,124,0.15), transparent 70%); }
+  .family-oriental::after { background: radial-gradient(ellipse at top left, rgba(181,97,26,0.15), transparent 70%); }
+  .family-earthy::after { background: radial-gradient(ellipse at top left, rgba(80,70,40,0.15), transparent 70%); }
+  .family-resinous::after { background: radial-gradient(ellipse at top left, rgba(150,100,30,0.15), transparent 70%); }
+
+  .family-card:hover::after { opacity: 1; }
+
+  .family-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-3px);
+  }
+
+  .family-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .family-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .family-members {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--gold-dim);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .family-trait {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── RECOMMENDATIONS TABLE ── */
+  #recommendations {
+    background: #0a0906;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .rec-intro {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-dim);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .rec-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .rec-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(201,168,76,0.25);
+    background: transparent;
+    color: var(--cream-dim);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .rec-btn:hover, .rec-btn.active {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .rec-panel {
+    display: none;
+  }
+
+  .rec-panel.active { display: block; }
+
+  .rec-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .rec-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    font-weight: 400;
+  }
+
+  .rec-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+    color: var(--cream-dim);
+    font-size: 0.95rem;
+  }
+
+  .rec-table tr:hover td {
+    background: rgba(201,168,76,0.03);
+  }
+
+  .rec-match {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .rec-from {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--gold-dim);
+  }
+
+  .rec-reason {
+    font-size: 0.9rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .match-dots {
+    display: flex;
+    gap: 3px;
+    margin-top: 0.4rem;
+  }
+
+  .match-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.3;
+  }
+
+  .match-dot.filled { opacity: 1; }
+
+  /* ── COMPARISON CHART ── */
+  #profiles {
+    background: linear-gradient(180deg, #0f0d0a, #130f09);
+  }
+
+  .radar-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .radar-container { grid-template-columns: 1fr; }
+  }
+
+  .radar-select {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .radar-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: transparent;
+    color: var(--cream-dim);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .radar-btn:hover { border-color: rgba(201,168,76,0.4); color: var(--cream); }
+  .radar-btn.active {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+
+  .radar-canvas-wrap {
+    position: relative;
+  }
+
+  canvas#radarCanvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .radar-info {
+    padding-left: 2rem;
+  }
+
+  .radar-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .radar-info .ri-origin {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .radar-info .ri-desc {
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--cream-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .ri-attributes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .ri-attr {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .ri-attr-label {
+    width: 90px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    opacity: 0.7;
+  }
+
+  .ri-attr-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .ri-attr-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold-dim), var(--gold-light));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  .ri-attr-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    width: 30px;
+    text-align: right;
+  }
+
+  /* ── TIMELINE ── */
+  #origins {
+    background: #0a0906;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tl-card {
+    padding: 1.75rem;
+    border-left: 2px solid rgba(201,168,76,0.2);
+    background: rgba(255,255,255,0.015);
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .tl-card::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 2rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.5;
+    transition: opacity 0.3s;
+  }
+
+  .tl-card:hover {
+    border-left-color: var(--gold);
+    background: rgba(201,168,76,0.03);
+  }
+
+  .tl-card:hover::before { opacity: 1; }
+
+  .tl-region {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+  }
+
+  .tl-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-note {
+    font-size: 0.9rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--cream-dim);
+  }
+
+  .tl-countries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .tl-flag {
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080706;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-dim);
+    opacity: 0.5;
+  }
+
+  /* ── UTILITIES ── */
+  .gold { color: var(--gold); }
+  .text-center { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rings">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <p class="hero-ornament">An Olfactory Atlas</p>
+  <h1>The World of<em>Fragrances</em></h1>
+  <p class="hero-sub">A sensory journey across twenty nations — where ancient traditions, sacred rituals, and living landscapes converge into the scents that define us.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>20</strong><span>Countries</span></div>
+    <div class="hero-stat"><strong>40</strong><span>Fragrances</span></div>
+    <div class="hero-stat"><strong>6</strong><span>Scent Families</span></div>
+  </div>
+  <div class="scroll-hint"><span>Explore</span></div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#fragrances">Fragrances</a>
+  <a href="#map">World Map</a>
+  <a href="#families">Scent Families</a>
+  <a href="#profiles">Scent Profiles</a>
+  <a href="#recommendations">Discover More</a>
+  <a href="#origins">By Region</a>
+</nav>
+
+<!-- FRAGRANCE CARDS -->
+<section id="fragrances">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">The Collection</span>
+      <h2 class="section-title">Forty Beloved <em>Fragrances</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Click any card to unfold the full scent portrait — its character, mood, and sensory dimensions.</p>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+</section>
+
+<!-- WORLD MAP -->
+<section id="map">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Geography of Scent</span>
+      <h2 class="section-title">A Fragrant <em>World Map</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Hover over each marker to discover a country's most beloved scents.</p>
+    </div>
+    <div class="map-container" id="mapContainer">
+      <svg class="world-map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" id="worldSvg">
+        <!-- Simplified world map outline -->
+        <rect width="1000" height="500" fill="#0d0b08"/>
+        <!-- Ocean texture -->
+        <rect width="1000" height="500" fill="url(#oceanGrad)" opacity="0.4"/>
+        <defs>
+          <radialGradient id="oceanGrad" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#1a2535" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#0a0c12" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Simplified continent shapes -->
+        <!-- North America -->
+        <path d="M 120 80 L 200 70 L 240 90 L 260 120 L 250 160 L 230 200 L 210 230 L 190 250 L 170 270 L 155 290 L 160 310 L 150 330 L 130 340 L 110 320 L 90 290 L 80 260 L 70 230 L 75 200 L 85 170 L 90 140 L 100 110 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+        <!-- South America -->
+        <path d="M 220 300 L 260 280 L 290 290 L 300 320 L 295 360 L 280 400 L 260 430 L 240 450 L 220 440 L 200 420 L 195 390 L 200 360 L 210 330 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+        <!-- Europe -->
+        <path d="M 440 80 L 490 75 L 520 85 L 530 100 L 520 120 L 510 140 L 500 155 L 490 150 L 475 160 L 460 155 L 450 140 L 440 130 L 430 110 L 435 90 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+        <!-- Scandinavia bump -->
+        <path d="M 460 65 L 475 55 L 490 60 L 495 75 L 480 78 L 465 78 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.5" opacity="0.5"/>
+        <!-- Africa -->
+        <path d="M 440 170 L 480 165 L 510 180 L 520 210 L 520 260 L 510 310 L 500 360 L 490 390 L 475 410 L 455 420 L 435 410 L 420 390 L 410 360 L 405 310 L 408 260 L 415 210 L 425 180 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+        <!-- Middle East -->
+        <path d="M 530 140 L 570 130 L 600 145 L 610 170 L 600 190 L 575 200 L 550 195 L 535 175 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.7" opacity="0.5"/>
+        <!-- Asia main -->
+        <path d="M 580 70 L 680 60 L 760 70 L 820 80 L 850 100 L 860 130 L 850 160 L 830 180 L 810 200 L 800 230 L 790 260 L 780 290 L 760 310 L 730 320 L 700 315 L 670 300 L 650 280 L 630 260 L 610 240 L 595 210 L 585 180 L 575 150 L 570 120 L 572 90 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+        <!-- India peninsula -->
+        <path d="M 640 200 L 670 195 L 685 220 L 680 260 L 665 290 L 648 305 L 635 285 L 628 255 L 630 225 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.7" opacity="0.5"/>
+        <!-- Southeast Asia -->
+        <path d="M 740 240 L 780 235 L 800 255 L 790 280 L 770 295 L 750 285 L 740 265 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.7" opacity="0.5"/>
+        <!-- Australia -->
+        <path d="M 790 340 L 860 330 L 900 340 L 920 370 L 915 410 L 895 430 L 860 440 L 820 435 L 790 415 L 775 385 L 780 355 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+        <!-- Japan -->
+        <path d="M 838 135 L 850 128 L 862 135 L 858 155 L 845 162 L 835 152 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.7" opacity="0.5"/>
+        <!-- Korea -->
+        <path d="M 815 145 L 828 140 L 835 150 L 830 165 L 818 168 L 812 158 Z" fill="#1e1a12" stroke="#c9a84c" stroke-width="0.6" opacity="0.5"/>
+        <!-- Map grid lines subtle -->
+        <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(201,168,76,0.06)" stroke-width="1"/>
+        <line x1="500" y1="0" x2="500" y2="500" stroke="rgba(201,168,76,0.06)" stroke-width="1"/>
+        <!-- Pins inserted by JS -->
+        <g id="mapPins"></g>
+      </svg>
+      <div class="map-tooltip" id="mapTooltip">
+        <div class="tooltip-country" id="ttCountry"></div>
+        <div class="tooltip-main" id="ttMain"></div>
+        <div class="tooltip-unique" id="ttUnique"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENT FAMILIES -->
+<section id="families">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Classification</span>
+      <h2 class="section-title">Six Scent <em>Families</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Every fragrance belongs to a broader olfactory family, defined by its dominant character and emotional register.</p>
+    </div>
+    <div class="families-grid" id="familiesGrid"></div>
+  </div>
+</section>
+
+<!-- SCENT PROFILES RADAR -->
+<section id="profiles">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Sensory Dimensions</span>
+      <h2 class="section-title">Scent <em>Profiles</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Select any fragrance to visualize its character across six sensory dimensions.</p>
+    </div>
+    <div class="radar-select" id="radarSelect"></div>
+    <div class="radar-container">
+      <div class="radar-canvas-wrap">
+        <canvas id="radarCanvas" width="400" height="400"></canvas>
+      </div>
+      <div class="radar-info">
+        <h3 id="riName">—</h3>
+        <p class="ri-origin" id="riOrigin">—</p>
+        <p class="ri-desc" id="riDesc">Select a fragrance to explore its character.</p>
+        <div class="ri-attributes" id="riAttrs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section id="recommendations">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Curated Discovery</span>
+      <h2 class="section-title">If You Love <em>This...</em></h2>
+      <div class="divider"></div>
+    </div>
+    <p class="rec-intro">Choose a fragrance you already adore, and discover kindred scents from across the globe that share its soul.</p>
+    <div class="rec-filter" id="recFilter"></div>
+    <div id="recPanels"></div>
+  </div>
+</section>
+
+<!-- ORIGINS BY REGION -->
+<section id="origins">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Regional Heritage</span>
+      <h2 class="section-title">Fragrance <em>by Region</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Each corner of the world offers its own olfactory heritage — shaped by climate, culture, and centuries of tradition.</p>
+    </div>
+    <div class="timeline" id="originGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">The World of Fragrances</div>
+  <p>An olfactory atlas celebrating the scents that unite humanity across borders.</p>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════
+const fragrances = [
+  {
+    country: "India", flag: "🇮🇳", loved: "Sandalwood", unique: "Mogra (Jasmine Sambac)",
+    tags: ["Woody", "Floral"], family: "Woody",
+    desc: "Indian Sandalwood, sourced from Mysore, is one of the world's most revered aromatics — creamy, milky, and deeply meditative. Mogra, the sacred Jasmine Sambac, blooms nocturnally, releasing an intoxicating sweetness used in temples and garlands.",
+    profile: { warmth: 85, sweetness: 70, floral: 55, earthiness: 60, freshness: 20, intensity: 75 }
+  },
+  {
+    country: "China", flag: "🇨🇳", loved: "Sandalwood", unique: "Aloeswood (Jinkoh)",
+    tags: ["Woody", "Resinous"], family: "Resinous",
+    desc: "Chinese Sandalwood carries a drier, slightly spicier character than its Indian cousin. Aloeswood — known as Jinkoh in ceremonial contexts — is a rare resin formed in agarwood trees under stress, yielding a complex, smoky, darkly sweet scent prized in Buddhist ritual.",
+    profile: { warmth: 80, sweetness: 55, floral: 10, earthiness: 70, freshness: 15, intensity: 90 }
+  },
+  {
+    country: "Japan", flag: "🇯🇵", loved: "Cherry Blossom (Sakura)", unique: "Hinoki (Japanese Cypress)",
+    tags: ["Floral", "Fresh"], family: "Fresh",
+    desc: "Sakura's fragrance is ephemeral — delicate, powdery, and faintly almond-like, symbolizing life's transience in Japanese philosophy. Hinoki cypress offers a bath-house freshness: clean, lemony-woody, with a cool forest depth that purifies both space and spirit.",
+    profile: { warmth: 40, sweetness: 60, floral: 85, earthiness: 25, freshness: 80, intensity: 40 }
+  },
+  {
+    country: "USA", flag: "🇺🇸", loved: "Lavender", unique: "White Sage",
+    tags: ["Herbal", "Fresh"], family: "Fresh",
+    desc: "Lavender, grown in the high deserts and Pacific Northwest, represents American wellness culture — calming, clean, and versatile. White Sage, sacred to Indigenous cultures, carries a sharp, camphor-like smokiness used in cleansing ceremonies across the American West.",
+    profile: { warmth: 50, sweetness: 45, floral: 65, earthiness: 55, freshness: 70, intensity: 55 }
+  },
+  {
+    country: "Thailand", flag: "🇹🇭", loved: "Jasmine", unique: "Lemongrass",
+    tags: ["Floral", "Fresh"], family: "Floral",
+    desc: "Thai Jasmine adorns temples and floats in brass bowls — its heavy, warm sweetness is a constant in Thai ceremony and daily life. Lemongrass fills Thai kitchens and spas with its bright, citrusy-herbal lift, simultaneously culinary and aromatic.",
+    profile: { warmth: 65, sweetness: 80, floral: 90, earthiness: 20, freshness: 65, intensity: 75 }
+  },
+  {
+    country: "Vietnam", flag: "🇻🇳", loved: "Agarwood (Oud)", unique: "Star Anise",
+    tags: ["Oriental", "Spicy"], family: "Oriental",
+    desc: "Vietnamese Agarwood is among the most sought after in the world — layered with leather, dark sweetness, and a forest primordial depth. Star Anise, grown in the northern highlands, brings a warm spiced-licorice sweetness with subtle warmth and complexity.",
+    profile: { warmth: 90, sweetness: 65, floral: 15, earthiness: 75, freshness: 10, intensity: 95 }
+  },
+  {
+    country: "UK", flag: "🇬🇧", loved: "Rose", unique: "English Bluebell",
+    tags: ["Floral", "Green"], family: "Floral",
+    desc: "The English Rose, particularly the Damask and Alba varieties of the English countryside, is powdery, honeyed, and classically feminine. English Bluebells carpet ancient woodlands each April, releasing a delicate, slightly green, hyacinth-adjacent sweetness.",
+    profile: { warmth: 55, sweetness: 70, floral: 95, earthiness: 25, freshness: 60, intensity: 60 }
+  },
+  {
+    country: "Germany", flag: "🇩🇪", loved: "Pine / Forest", unique: "Lavender-Frankincense Blends",
+    tags: ["Woody", "Resinous"], family: "Woody",
+    desc: "The German forest — the Schwarzwald — is an olfactory icon: resinous pine, damp earth, crisp air, and fern. The uniquely German blending tradition merges meditative Frankincense with calming Lavender in a scent that evokes ancient cathedrals and apothecary wisdom.",
+    profile: { warmth: 55, sweetness: 25, floral: 20, earthiness: 80, freshness: 70, intensity: 60 }
+  },
+  {
+    country: "France", flag: "🇫🇷", loved: "Lavender", unique: "Amber Resins",
+    tags: ["Herbal", "Oriental"], family: "Oriental",
+    desc: "Provençal Lavender — the fields of Valensole — is the soul of French perfumery: clean, purple-floral, and comforting. Amber Resins, long a cornerstone of French parfumerie, provide rich, balsamic warmth that anchors the great oriental perfume tradition.",
+    profile: { warmth: 70, sweetness: 60, floral: 60, earthiness: 40, freshness: 55, intensity: 65 }
+  },
+  {
+    country: "Malaysia", flag: "🇲🇾", loved: "Lotus", unique: "Pandan Leaf",
+    tags: ["Aquatic", "Sweet"], family: "Fresh",
+    desc: "The Lotus brings an ethereal, lightly floral, watery-clean quality to Malaysian sacred spaces. Pandan — the 'vanilla of Southeast Asia' — is a uniquely tropical sweetness: grassy, nutty, and warm, woven through the region's culinary and aromatic identity.",
+    profile: { warmth: 45, sweetness: 75, floral: 70, earthiness: 30, freshness: 75, intensity: 45 }
+  },
+  {
+    country: "Indonesia", flag: "🇮🇩", loved: "Jasmine", unique: "Vetiver (Roots)",
+    tags: ["Floral", "Earthy"], family: "Earthy",
+    desc: "Indonesian Jasmine — particularly from Java — is lusher and earthier than its Thai counterpart, deeply rooted in batik culture and ritual. Vetiver, extracted from roots, is Indonesia's most distinctive contribution: smoky, roasted, woody, and profoundly grounding.",
+    profile: { warmth: 70, sweetness: 50, floral: 75, earthiness: 85, freshness: 15, intensity: 80 }
+  },
+  {
+    country: "South Korea", flag: "🇰🇷", loved: "Sandalwood", unique: "Mugwort (Ssukk)",
+    tags: ["Woody", "Herbal"], family: "Earthy",
+    desc: "Korean Sandalwood is appreciated for its meditative, skin-close warmth, increasingly present in K-beauty rituals. Mugwort (Ssukk) is deeply embedded in Korean tradition — its bitter-herbal, green-camphoraceous scent is used in moxa, skincare, and seasonal rice cakes.",
+    profile: { warmth: 65, sweetness: 30, floral: 20, earthiness: 70, freshness: 50, intensity: 50 }
+  },
+  {
+    country: "Saudi Arabia", flag: "🇸🇦", loved: "Oud", unique: "Bakhoor (Traditional Blend)",
+    tags: ["Oriental", "Resinous"], family: "Oriental",
+    desc: "Saudi Oud is the pinnacle of Middle Eastern luxury — dense, animalic, leathery, and darkly sweet, burned to honor guests and mark celebrations. Bakhoor, a blend of Oud chips, rose water, and resins, is the home-fragrance tradition of the Arabian Peninsula.",
+    profile: { warmth: 95, sweetness: 65, floral: 20, earthiness: 70, freshness: 5, intensity: 98 }
+  },
+  {
+    country: "UAE", flag: "🇦🇪", loved: "Amber", unique: "Saffron",
+    tags: ["Oriental", "Spicy"], family: "Oriental",
+    desc: "Gulf Amber — warm, resinous, and enveloping — is the olfactory signature of Emirati luxury, forming the base of countless Arabian perfumes. Saffron in UAE perfumery brings a metallic, honeyed-leathery warmth that elevates compositions into rare-earth opulence.",
+    profile: { warmth: 90, sweetness: 75, floral: 20, earthiness: 50, freshness: 10, intensity: 88 }
+  },
+  {
+    country: "Brazil", flag: "🇧🇷", loved: "Vanilla", unique: "Breu Branco (Amazonian Resin)",
+    tags: ["Sweet", "Resinous"], family: "Resinous",
+    desc: "Brazilian Vanilla — from Tahitian-heritage orchids grown in Bahia — carries tropical warmth and a fruity-spiced edge. Breu Branco, a sacred resin of the Amazon, burns with a light, lemony-piney clarity, used in shamanic ceremony and as an alternative to Frankincense.",
+    profile: { warmth: 80, sweetness: 95, floral: 30, earthiness: 40, freshness: 35, intensity: 65 }
+  },
+  {
+    country: "Spain", flag: "🇪🇸", loved: "Orange Blossom (Azahar)", unique: "Wild Thyme",
+    tags: ["Floral", "Herbal"], family: "Floral",
+    desc: "Azahar — Seville orange blossom — perfumes the streets of Andalucía each spring with a honeyed, white-floral, intoxicating sweetness central to classical Spanish cologne tradition. Wild Thyme from the Iberian scrublands brings a medicinal-herbal warmth with dry green character.",
+    profile: { warmth: 60, sweetness: 80, floral: 90, earthiness: 30, freshness: 55, intensity: 70 }
+  },
+  {
+    country: "Italy", flag: "🇮🇹", loved: "Frankincense", unique: "Myrrh",
+    tags: ["Resinous", "Sacred"], family: "Resinous",
+    desc: "Frankincense — burned for millennia in Italy's ancient churches and temples — is resinous, citrus-edged, and transcendently spiritual. Myrrh, darker and earthier than its companion, carries a balsamic bitterness and medicinal depth that has anchored Italian sacred and medicinal tradition.",
+    profile: { warmth: 70, sweetness: 40, floral: 10, earthiness: 65, freshness: 40, intensity: 75 }
+  },
+  {
+    country: "Canada", flag: "🇨🇦", loved: "Pine", unique: "Balsam Fir",
+    tags: ["Woody", "Fresh"], family: "Woody",
+    desc: "Canadian Pine carries the vast boreal forest in a single breath — sharp, resinous, cold-air clean. Balsam Fir, the quintessential Canadian tree, adds a sweeter, balsamic layer over the crisp pine: warmer, softer, and faintly reminiscent of Christmas sap.",
+    profile: { warmth: 45, sweetness: 35, floral: 10, earthiness: 70, freshness: 90, intensity: 65 }
+  },
+  {
+    country: "Mexico", flag: "🇲🇽", loved: "Copal", unique: "Mexican Vanilla Bean",
+    tags: ["Resinous", "Sweet"], family: "Resinous",
+    desc: "Copal — the sacred resin of the Aztecs — burns with an earthy, citrus-tinged clarity at Day of the Dead altars and Mesoamerican ceremonies. Mexican Vanilla, the world's original and finest, is richer and darker than Madagascar's, with tobacco, spice, and floral notes.",
+    profile: { warmth: 75, sweetness: 80, floral: 25, earthiness: 60, freshness: 30, intensity: 70 }
+  },
+  {
+    country: "Australia", flag: "🇦🇺", loved: "Sandalwood", unique: "Eucalyptus",
+    tags: ["Woody", "Fresh"], family: "Woody",
+    desc: "Western Australian Sandalwood is drier and crisper than Indian varieties — its clean, slightly nutty warmth suits modern minimalist perfumery. Eucalyptus, the defining scent of the Australian bush, brings a piercing, medicinal-camphorous freshness with a faint honey undertone.",
+    profile: { warmth: 55, sweetness: 30, floral: 15, earthiness: 50, freshness: 85, intensity: 70 }
+  }
+];
+
+const recommendations = [
+  {
+    base: "Sandalwood",
+    items: [
+      { name: "Aloeswood (Jinkoh)", from: "China", reason: "Shares the same sacred woody depth, but with a darker, smokier complexity born from resinous heartwood.", match: 5 },
+      { name: "Vetiver", from: "Indonesia", reason: "Both are grounding, skin-close, and meditative — Vetiver adds an earthy smokiness that complements Sandalwood's cream.", match: 4 },
+      { name: "Hinoki", from: "Japan", reason: "Hinoki's clean, dry woodiness parallels Sandalwood's warmth, but in a fresher, more airy register.", match: 4 },
+      { name: "Myrrh", from: "Italy", reason: "Myrrh shares Sandalwood's deep, balsamic character with a slightly darker, more medicinal edge.", match: 3 }
+    ]
+  },
+  {
+    base: "Rose",
+    items: [
+      { name: "Orange Blossom (Azahar)", from: "Spain", reason: "Equally lush and honeyed, with the same white-floral opulence — slightly more citrusy and sun-drenched.", match: 5 },
+      { name: "Jasmine", from: "Thailand", reason: "The natural companion to Rose — equally intoxicating, slightly more indolic and heady, the yin to Rose's powdery yang.", match: 5 },
+      { name: "Mogra (Jasmine Sambac)", from: "India", reason: "Mogra's nocturnal sweetness echoes Rose's romantic quality with a tropical, sacred warmth.", match: 4 },
+      { name: "English Bluebell", from: "UK", reason: "For those who love Rose's delicacy, Bluebell offers a fresher, woodland-green alternative.", match: 3 }
+    ]
+  },
+  {
+    base: "Oud / Agarwood",
+    items: [
+      { name: "Bakhoor", from: "Saudi Arabia", reason: "Bakhoor is Oud's social form — the same dark resinous soul embedded in rose-wood and spice, made for shared spaces.", match: 5 },
+      { name: "Frankincense", from: "Italy", reason: "Both are ancient, sacred, resinous, and transcendent — Frankincense offers a lighter, more citrus-edged version of Oud's spiritual weight.", match: 4 },
+      { name: "Amber (UAE)", from: "UAE", reason: "Amber wraps Oud's intensity in sweet warmth — similar animalic richness softened for modern wear.", match: 4 },
+      { name: "Copal", from: "Mexico", reason: "Copal shares Oud's sacred ceremony character with a lighter, more citrus-resinous profile for those new to resinous scents.", match: 3 }
+    ]
+  },
+  {
+    base: "Lavender",
+    items: [
+      { name: "Wild Thyme", from: "Spain", reason: "Both are aromatic Mediterranean herbs — Thyme is earthier and slightly sharper, sharing Lavender's herbal-medicinal clarity.", match: 4 },
+      { name: "White Sage", from: "USA", reason: "Sage and Lavender are aromatic cousins — both camphoraceous, herbal, and cleansing, with Sage adding a smoky depth.", match: 4 },
+      { name: "Mugwort", from: "South Korea", reason: "Mugwort's bitter-green herbaceousness and meditative quality align closely with Lavender's calming profile.", match: 4 },
+      { name: "Lemongrass", from: "Thailand", reason: "For those who love Lavender's fresh, uplifting quality — Lemongrass offers a brighter, citrusy herbal alternative.", match: 3 }
+    ]
+  },
+  {
+    base: "Jasmine",
+    items: [
+      { name: "Mogra (Jasmine Sambac)", from: "India", reason: "Mogra is Jasmine's sacred twin — heavier, more intoxicating, with a honeyed, nighttime quality.", match: 5 },
+      { name: "Rose", from: "UK", reason: "Rose and Jasmine are perfumery's eternal couple — sharing the same romantic white-floral warmth.", match: 4 },
+      { name: "Lotus", from: "Malaysia", reason: "Lotus offers Jasmine's floral sweetness in an aquatic, cleaner register — perfect for those who love Jasmine but want freshness.", match: 4 },
+      { name: "Cherry Blossom (Sakura)", from: "Japan", reason: "Sakura is Jasmine's delicate, powdery Japanese cousin — lighter and more ephemeral, but equally floral.", match: 3 }
+    ]
+  },
+  {
+    base: "Vanilla",
+    items: [
+      { name: "Amber Resins", from: "France", reason: "Amber's warm, balsamic sweetness is Vanilla's sophisticated sibling — richer, more complex, less confectionery.", match: 5 },
+      { name: "Balsam Fir", from: "Canada", reason: "Balsam's sweet resinous quality shares Vanilla's warmth but adds a green, forest dimension.", match: 4 },
+      { name: "Pandan Leaf", from: "Malaysia", reason: "Pandan is Southeast Asia's 'tropical vanilla' — grassy-sweet, nutty, and comforting with an exotic twist.", match: 4 },
+      { name: "Mexican Vanilla Bean", from: "Mexico", reason: "The world's finest Vanilla — darker, spicier, and more complex than most Vanilla — for the true connoisseur.", match: 5 }
+    ]
+  },
+  {
+    base: "Pine / Forest",
+    items: [
+      { name: "Hinoki", from: "Japan", reason: "Hinoki is the Japanese forest equivalent — cleaner and more citrusy than Pine, but equally meditative and grounding.", match: 5 },
+      { name: "Eucalyptus", from: "Australia", reason: "Both are sharp, medicinal, and open-air fresh — Eucalyptus adds a camphoraceous, slightly herbal dimension.", match: 4 },
+      { name: "Balsam Fir", from: "Canada", reason: "Balsam Fir and Pine are forest siblings — Balsam adds a softer, sweeter, more balsamic warmth.", match: 5 },
+      { name: "Vetiver", from: "Indonesia", reason: "For those who love Pine's earthiness — Vetiver goes deeper, into the soil itself: rooted, smoky, and primal.", match: 3 }
+    ]
+  },
+  {
+    base: "Frankincense",
+    items: [
+      { name: "Myrrh", from: "Italy", reason: "The eternal pair — where Frankincense is bright and citrus-resinous, Myrrh is darker and earthier. They are made for each other.", match: 5 },
+      { name: "Copal", from: "Mexico", reason: "Copal shares Frankincense's sacred resinous clarity with a lighter, slightly sweeter, more citrus-fresh profile.", match: 4 },
+      { name: "Breu Branco", from: "Brazil", reason: "Amazonian Breu Branco is often described as 'Frankincense of the Amazon' — lighter, piney, and equally sacred.", match: 4 },
+      { name: "Oud", from: "Vietnam", reason: "Oud is Frankincense's dark, forest alter ego — both are transcendent and complex, Oud simply goes much deeper.", match: 3 }
+    ]
+  }
+];
+
+const families = [
+  { name: "Woody", icon: "🌿", trait: "Grounding", color: "family-woody",
+    desc: "Rooted in bark, heartwood, and forest floors. Warm, dry, and meditative.",
+    members: ["Sandalwood", "Aloeswood", "Hinoki", "Pine", "Vetiver", "Balsam Fir", "Eucalyptus"] },
+  { name: "Floral", icon: "🌸", trait: "Romantic", color: "family-floral",
+    desc: "Blooms and petals. Powdery, honeyed, and intoxicatingly beautiful.",
+    members: ["Rose", "Jasmine", "Mogra", "Sakura", "Orange Blossom", "Lotus", "Bluebell"] },
+  { name: "Fresh", icon: "💧", trait: "Uplifting", color: "family-fresh",
+    desc: "Crisp, clean, and airy. Inspired by forests, herbs, and water.",
+    members: ["Lavender", "Lemongrass", "Hinoki", "White Sage", "Lotus", "Pine"] },
+  { name: "Oriental", icon: "✨", trait: "Opulent", color: "family-oriental",
+    desc: "Rich, warm, and exotic. Spices, resins, and ancient trade routes.",
+    members: ["Oud", "Amber", "Saffron", "Bakhoor", "Star Anise", "Amber Resins"] },
+  { name: "Earthy", icon: "🌱", trait: "Primal", color: "family-earthy",
+    desc: "Soil, roots, and raw nature. Grounding, complex, and deeply real.",
+    members: ["Vetiver", "Mugwort", "Patchouli", "White Sage", "Wild Thyme"] },
+  { name: "Resinous", icon: "🔥", trait: "Sacred", color: "family-resinous",
+    desc: "Incense and resins. Smoky, balsamic, and touched by the divine.",
+    members: ["Frankincense", "Myrrh", "Copal", "Breu Branco", "Bakhoor", "Amber"] }
+];
+
+const regions = [
+  { region: "South & East Asia", flags: ["🇮🇳","🇨🇳","🇯🇵","🇰🇷"], note: "The cradle of sacred aromatics. From India's Sandalwood to Japan's ethereal Sakura and China's ancient Aloeswood, Asia's fragrance tradition is among the world's oldest — interwoven with ritual, medicine, and meditation spanning five thousand years." },
+  { region: "Southeast Asia", flags: ["🇹🇭","🇻🇳","🇲🇾","🇮🇩"], note: "Tropical abundance and temple culture define Southeast Asian fragrance. Jasmine, Oud, Pandan, and Vetiver grow amid humid forests and ancient spice routes. Scent here is inseparable from spiritual practice, cuisine, and the rhythms of daily life." },
+  { region: "Middle East", flags: ["🇸🇦","🇦🇪"], note: "The perfumed heart of the world. Oud, Amber, Saffron, and Bakhoor represent one of history's most lavish fragrance cultures — where scent is a form of hospitality, status, and spiritual devotion, burned in homes and worn on the body with extraordinary generosity." },
+  { region: "Western Europe", flags: ["🇫🇷","🇬🇧","🇩🇪","🇪🇸","🇮🇹"], note: "The birthplace of modern parfumerie. From Grasse Lavender to English Rose, German Forest, and Italy's sacred Frankincense — Europe brought scientific precision to fragrance while drawing on its countryside, religious tradition, and centuries of botanical knowledge." },
+  { region: "The Americas", flags: ["🇺🇸","🇧🇷","🇲🇽","🇨🇦"], note: "A continent of contrasts — from White Sage's Indigenous ceremony to Mexico's Copal and Vanilla, Brazil's Amazonian Breu Branco, and Canada's Balsam Fir. The Americas offer some of the most ecologically unique aromatics on Earth, many still being discovered." },
+  { region: "Oceania", flags: ["🇦🇺"], note: "Australia's fragrance identity is shaped by one of the world's most unique ecosystems: the dry, medicinal clarity of Eucalyptus and the refined, minimalist warmth of Western Australian Sandalwood — both capturing the vast, ancient solitude of the Southern Hemisphere." }
+];
+
+// Map pin coordinates [x, y] in the SVG 1000x500 viewBox
+const mapPins = [
+  { country: "India", flag: "🇮🇳", loved: "Sandalwood", unique: "Mogra", x: 660, y: 240 },
+  { country: "China", flag: "🇨🇳", loved: "Sandalwood", unique: "Aloeswood (Jinkoh)", x: 740, y: 160 },
+  { country: "Japan", flag: "🇯🇵", loved: "Cherry Blossom", unique: "Hinoki", x: 858, y: 150 },
+  { country: "USA", flag: "🇺🇸", loved: "Lavender", unique: "White Sage", x: 155, y: 190 },
+  { country: "Thailand", flag: "🇹🇭", loved: "Jasmine", unique: "Lemongrass", x: 754, y: 255 },
+  { country: "Vietnam", flag: "🇻🇳", loved: "Agarwood (Oud)", unique: "Star Anise", x: 780, y: 255 },
+  { country: "UK", flag: "🇬🇧", loved: "Rose", unique: "English Bluebell", x: 455, y: 100 },
+  { country: "Germany", flag: "🇩🇪", loved: "Pine / Forest", unique: "Lavender-Frankincense", x: 480, y: 105 },
+  { country: "France", flag: "🇫🇷", loved: "Lavender", unique: "Amber Resins", x: 468, y: 120 },
+  { country: "Malaysia", flag: "🇲🇾", loved: "Lotus", unique: "Pandan Leaf", x: 770, y: 285 },
+  { country: "Indonesia", flag: "🇮🇩", loved: "Jasmine", unique: "Vetiver", x: 790, y: 310 },
+  { country: "South Korea", flag: "🇰🇷", loved: "Sandalwood", unique: "Mugwort", x: 823, y: 155 },
+  { country: "Saudi Arabia", flag: "🇸🇦", loved: "Oud", unique: "Bakhoor", x: 572, y: 195 },
+  { country: "UAE", flag: "🇦🇪", loved: "Amber", unique: "Saffron", x: 595, y: 210 },
+  { country: "Brazil", flag: "🇧🇷", loved: "Vanilla", unique: "Breu Branco", x: 270, y: 360 },
+  { country: "Spain", flag: "🇪🇸", loved: "Orange Blossom", unique: "Wild Thyme", x: 450, y: 130 },
+  { country: "Italy", flag: "🇮🇹", loved: "Frankincense", unique: "Myrrh", x: 490, y: 130 },
+  { country: "Canada", flag: "🇨🇦", loved: "Pine", unique: "Balsam Fir", x: 155, y: 130 },
+  { country: "Mexico", flag: "🇲🇽", loved: "Copal", unique: "Mexican Vanilla Bean", x: 160, y: 240 },
+  { country: "Australia", flag: "🇦🇺", loved: "Sandalwood", unique: "Eucalyptus", x: 855, y: 390 },
+];
+
+const profileData = [
+  { name: "Sandalwood", origin: "India / Australia", desc: "Creamy, warm, and milky — one of perfumery's most versatile woods, equally at home in sacred spaces and modern skin serums.", dims: { Warmth: 85, Sweetness: 70, Floral: 20, Earthiness: 60, Freshness: 20, Intensity: 70 } },
+  { name: "Oud / Agarwood", origin: "Vietnam / Saudi Arabia", desc: "The most complex and prized natural fragrance material — dark, animalic, smoky, and intensely resinous. An acquired taste that becomes an obsession.", dims: { Warmth: 95, Sweetness: 55, Floral: 15, Earthiness: 78, Freshness: 5, Intensity: 98 } },
+  { name: "Rose", origin: "UK / Worldwide", desc: "The queen of florals — powdery, honeyed, and timeless. Rose carries both delicacy and depth, from fresh-cut petals to beeswax richness.", dims: { Warmth: 60, Sweetness: 75, Floral: 98, Earthiness: 20, Freshness: 55, Intensity: 65 } },
+  { name: "Jasmine", origin: "Thailand / Indonesia", desc: "Intoxicating, heady, and slightly indolic — Jasmine is the most sensual of florals, bridging day and night with equal grace.", dims: { Warmth: 70, Sweetness: 80, Floral: 92, Earthiness: 25, Freshness: 45, Intensity: 80 } },
+  { name: "Frankincense", origin: "Italy / Ancient Civilizations", desc: "The scent of sacred spaces — uplifting, citrus-resinous, and meditative. Frankincense elevates any composition with spiritual clarity.", dims: { Warmth: 68, Sweetness: 35, Floral: 12, Earthiness: 60, Freshness: 45, Intensity: 72 } },
+  { name: "Lavender", origin: "France / USA", desc: "The world's most universally loved herbal scent — fresh, calming, and versatile enough for both cologne and aromatherapy.", dims: { Warmth: 50, Sweetness: 45, Floral: 65, Earthiness: 40, Freshness: 80, Intensity: 55 } },
+  { name: "Vanilla", origin: "Brazil / Mexico", desc: "The universal comfort scent — sweet, warm, and skin-like. Vanilla's richness spans confection and elegance in equal measure.", dims: { Warmth: 85, Sweetness: 98, Floral: 25, Earthiness: 30, Freshness: 20, Intensity: 60 } },
+  { name: "Vetiver", origin: "Indonesia / Haiti", desc: "The most grounding of all natural materials — smoky, roasted, earthy, and deeply rooted. Vetiver is the soul of the soil.", dims: { Warmth: 65, Sweetness: 20, Floral: 10, Earthiness: 98, Freshness: 20, Intensity: 82 } },
+];
+
+// ═══════════════════════════════════════════════════
+// RENDER FRAGRANCE CARDS
+// ═══════════════════════════════════════════════════
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  fragrances.forEach((f, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = `${i * 0.05}s`;
+    card.innerHTML = `
+      <span class="card-flag">${f.flag}</span>
+      <div class="card-country">${f.country}</div>
+      <div class="card-name">${f.loved}</div>
+      <div class="card-unique">Also: ${f.unique}</div>
+      <div class="card-tags">${f.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-toggle">+</div>
+      <div class="card-desc">${f.desc}</div>
+      <div class="card-profile">
+        <div class="profile-bars">
+          ${Object.entries(f.profile).map(([k,v]) => `
+            <div class="profile-row">
+              <span class="profile-label">${k}</span>
+              <div class="profile-bar-bg">
+                <div class="profile-bar-fill" style="width:${v}%"></div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      card.classList.toggle('expanded');
+    });
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER MAP PINS
+// ═══════════════════════════════════════════════════
+function renderMap() {
+  const pinsGroup = document.getElementById('mapPins');
+  const tooltip = document.getElementById('mapTooltip');
+  const mapContainer = document.getElementById('mapContainer');
+
+  mapPins.forEach(pin => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.classList.add('map-pin');
+    g.setAttribute('transform', `translate(${pin.x}, ${pin.y})`);
+
+    const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    ring.classList.add('pin-ring');
+    ring.setAttribute('r', '6');
+    ring.setAttribute('style', `animation-delay: ${Math.random()*3}s`);
+
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.classList.add('pin-circle');
+    circle.setAttribute('r', '5');
+
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('y', '-8');
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('font-size', '8');
+    text.setAttribute('fill', 'rgba(201,168,76,0.7)');
+    text.setAttribute('font-family', 'Cinzel');
+
+    g.appendChild(ring);
+    g.appendChild(circle);
+    g.appendChild(text);
+    pinsGroup.appendChild(g);
+
+    g.addEventListener('mousemove', (e) => {
+      const rect = mapContainer.getBoundingClientRect();
+      let tx = e.clientX - rect.left + 15;
+      let ty = e.clientY - rect.top - 10;
+      if (tx + 270 > rect.width) tx = e.clientX - rect.left - 275;
+      tooltip.style.left = tx + 'px';
+      tooltip.style.top = ty + 'px';
+      document.getElementById('ttCountry').textContent = pin.flag + '  ' + pin.country;
+      document.getElementById('ttMain').textContent = '❤ ' + pin.loved;
+      document.getElementById('ttUnique').textContent = '✦ ' + pin.unique;
+      tooltip.classList.add('visible');
+    });
+
+    g.addEventListener('mouseleave', () => {
+      tooltip.classList.remove('visible');
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER FAMILIES
+// ═══════════════════════════════════════════════════
+function renderFamilies() {
+  const grid = document.getElementById('familiesGrid');
+  families.forEach(f => {
+    const card = document.createElement('div');
+    card.className = `family-card ${f.color}`;
+    card.innerHTML = `
+      <span class="family-icon">${f.icon}</span>
+      <div class="family-name">${f.name}</div>
+      <div class="family-members">${f.members.join(' · ')}</div>
+      <span class="family-trait">${f.trait}</span>
+      <p style="margin-top:0.75rem;font-size:0.85rem;font-weight:300;font-style:italic;color:var(--cream-dim);line-height:1.6;">${f.desc}</p>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER RADAR / PROFILE
+// ═══════════════════════════════════════════════════
+function renderRadar() {
+  const selectEl = document.getElementById('radarSelect');
+  const canvas = document.getElementById('radarCanvas');
+  const ctx = canvas.getContext('2d');
+
+  profileData.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'radar-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = p.name;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.radar-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      drawRadar(p);
+      updateInfo(p);
+    });
+    selectEl.appendChild(btn);
+  });
+
+  drawRadar(profileData[0]);
+  updateInfo(profileData[0]);
+}
+
+function drawRadar(data) {
+  const canvas = document.getElementById('radarCanvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  const cx = w/2, cy = h/2;
+  const r = Math.min(w,h)/2 - 50;
+  const dims = Object.keys(data.dims);
+  const vals = Object.values(data.dims);
+  const n = dims.length;
+  const angleStep = (Math.PI * 2) / n;
+
+  ctx.clearRect(0,0,w,h);
+
+  // BG
+  ctx.fillStyle = 'rgba(26,22,16,0.0)';
+  ctx.fillRect(0,0,w,h);
+
+  // Grid
+  for (let ring = 1; ring <= 5; ring++) {
+    ctx.beginPath();
+    const rr = (r * ring) / 5;
+    for (let i = 0; i <= n; i++) {
+      const angle = i * angleStep - Math.PI/2;
+      const x = cx + rr * Math.cos(angle);
+      const y = cy + rr * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(201,168,76,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Axes
+  dims.forEach((_, i) => {
+    const angle = i * angleStep - Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+    ctx.strokeStyle = 'rgba(201,168,76,0.18)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Data polygon
+  ctx.beginPath();
+  vals.forEach((v, i) => {
+    const angle = i * angleStep - Math.PI/2;
+    const rv = (v / 100) * r;
+    const x = cx + rv * Math.cos(angle);
+    const y = cy + rv * Math.sin(angle);
+    i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(201,168,76,0.15)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(201,168,76,0.7)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Dots
+  vals.forEach((v, i) => {
+    const angle = i * angleStep - Math.PI/2;
+    const rv = (v / 100) * r;
+    const x = cx + rv * Math.cos(angle);
+    const y = cy + rv * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI*2);
+    ctx.fillStyle = '#c9a84c';
+    ctx.fill();
+  });
+
+  // Labels
+  ctx.font = '600 11px "Cinzel", serif';
+  ctx.fillStyle = 'rgba(245,234,216,0.7)';
+  ctx.textAlign = 'center';
+  dims.forEach((d, i) => {
+    const angle = i * angleStep - Math.PI/2;
+    const labelR = r + 30;
+    const x = cx + labelR * Math.cos(angle);
+    const y = cy + labelR * Math.sin(angle) + 4;
+    ctx.fillText(d.toUpperCase(), x, y);
+  });
+}
+
+function updateInfo(data) {
+  document.getElementById('riName').textContent = data.name;
+  document.getElementById('riOrigin').textContent = data.origin;
+  document.getElementById('riDesc').textContent = data.desc;
+  const attrsEl = document.getElementById('riAttrs');
+  attrsEl.innerHTML = Object.entries(data.dims).map(([k,v]) => `
+    <div class="ri-attr">
+      <span class="ri-attr-label">${k}</span>
+      <div class="ri-attr-bar"><div class="ri-attr-fill" style="width:${v}%"></div></div>
+      <span class="ri-attr-val">${v}</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER RECOMMENDATIONS
+// ═══════════════════════════════════════════════════
+function renderRecs() {
+  const filter = document.getElementById('recFilter');
+  const panels = document.getElementById('recPanels');
+
+  recommendations.forEach((rec, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'rec-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = 'I love ' + rec.base;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.rec-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.rec-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + i).classList.add('active');
+    });
+    filter.appendChild(btn);
+
+    const panel = document.createElement('div');
+    panel.className = 'rec-panel' + (i === 0 ? ' active' : '');
+    panel.id = 'panel-' + i;
+    panel.innerHTML = `
+      <table class="rec-table">
+        <thead>
+          <tr>
+            <th>You might also love</th>
+            <th>Similarity</th>
+            <th>Why it speaks to you</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rec.items.map(item => `
+            <tr>
+              <td>
+                <span class="rec-match">${item.name}</span>
+                <span class="rec-from">From ${item.from}</span>
+              </td>
+              <td>
+                <div class="match-dots">
+                  ${[1,2,3,4,5].map(n => `<div class="match-dot ${n <= item.match ? 'filled' : ''}"></div>`).join('')}
+                </div>
+              </td>
+              <td><span class="rec-reason">${item.reason}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+    panels.appendChild(panel);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER REGION ORIGINS
+// ═══════════════════════════════════════════════════
+function renderOrigins() {
+  const grid = document.getElementById('originGrid');
+  regions.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'tl-card';
+    card.innerHTML = `
+      <div class="tl-region">${r.region}</div>
+      <div class="tl-name">${r.region.split(' ')[0]} Tradition</div>
+      <p class="tl-note">${r.note}</p>
+      <div class="tl-countries">${r.flags.map(f => `<span class="tl-flag">${f}</span>`).join('')}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderCards();
+  renderMap();
+  renderFamilies();
+  renderRadar();
+  renderRecs();
+  renderOrigins();
+});
+</script>
+</body>
+</html>
